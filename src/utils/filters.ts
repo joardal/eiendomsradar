@@ -6,6 +6,7 @@ import type {
   LeadRecord,
 } from '../types/lead';
 import { getDaysSince } from './format';
+import { isPrivatePersonLead, matchesBoenheterFilter } from './boenheter';
 
 export const SMALL_HOUSE_SEGMENTS: ReadonlySet<CanonicalSegment> = new Set([
   'enebolig',
@@ -282,6 +283,12 @@ export function applyFilters(
     if (!options?.ignoreSmallHouse && filters.onlySmallHouse && !isSmallHouseLead(lead)) {
       return false;
     }
+    if (filters.hidePrivate && isPrivatePersonLead(lead)) {
+      return false;
+    }
+    if (!matchesBoenheterFilter(lead, filters.boenheter)) {
+      return false;
+    }
     if (filters.onlySaved && !crmMap[lead.id]?.saved) {
       return false;
     }
@@ -384,6 +391,8 @@ export function computePipelineCounts(leads: LeadRecord[]): PipelineCounts {
 export const DEFAULT_FILTERS: FilterState = {
   search: '',
   onlySmallHouse: true,
+  hidePrivate: false,
+  boenheter: 'all',
   onlySaved: false,
   onlyWithContact: false,
   onlyAiParsed: false,
@@ -400,6 +409,8 @@ export function countActiveFilters(filters: FilterState): number {
   let n = 0;
   if (filters.search.trim()) n += 1;
   if (!filters.onlySmallHouse) n += 1;
+  if (filters.hidePrivate) n += 1;
+  if (filters.boenheter !== 'all') n += 1;
   if (filters.onlySaved) n += 1;
   if (filters.onlyWithContact) n += 1;
   if (filters.onlyAiParsed) n += 1;

@@ -1,4 +1,5 @@
 import type { FollowUpStatus, LeadCrmMap, LeadRecord } from '../types/lead';
+import { estimateBoenheter } from './boenheter';
 
 const NORWEGIAN_MONTHS_SHORT = [
   'jan.',
@@ -271,6 +272,7 @@ export function exportLeadsToCsv(leads: LeadRecord[], crmMap: LeadCrmMap): void 
     'Segment',
     'Bygningstypekode',
     'Bygningstype',
+    'Boenheter (est.)',
     'Prosjekt / Tittel',
     'Adresse',
     'Kommunenr',
@@ -303,6 +305,7 @@ export function exportLeadsToCsv(leads: LeadRecord[], crmMap: LeadCrmMap): void 
       lead.segment,
       lead.bygningstype_kode,
       lead.bygningstype_label,
+      estimateBoenheter(lead).antall ?? '',
       lead.tittel,
       lead.adresse,
       lead.kommunenummer,

@@ -298,6 +298,7 @@ export function normalizeLead(
     ny_superlead: typeof r.ny_superlead === 'boolean' ? r.ny_superlead : undefined,
     daglig_leder: asNullableString(r.daglig_leder),
     daglig_leder_rolle: normalizeLeaderRole(r.daglig_leder_rolle),
+    personvern_flagg: asNullableString(r.personvern_flagg),
     ai_tolket: Boolean(r.ai_tolket),
   };
 }
@@ -352,6 +353,7 @@ function mergeTwoLeads(existing: LeadRecord, incoming: LeadRecord): LeadRecord {
     ny_superlead: existing.ny_superlead || incoming.ny_superlead || undefined,
     daglig_leder: existing.daglig_leder ?? incoming.daglig_leder,
     daglig_leder_rolle: existing.daglig_leder_rolle ?? incoming.daglig_leder_rolle,
+    personvern_flagg: existing.personvern_flagg ?? incoming.personvern_flagg,
     ansvarlig_soker: mergedSoker,
     dato: existing.dato >= incoming.dato ? existing.dato : incoming.dato,
     ai_tolket: existing.ai_tolket || incoming.ai_tolket,

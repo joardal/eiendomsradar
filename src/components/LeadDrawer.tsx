@@ -8,6 +8,7 @@ import {
   Copy,
   ExternalLink,
   Globe,
+  Home,
   Layers,
   Mail,
   MapPin,
@@ -20,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import type { FollowUpStatus, LeadCrmEntry, LeadRecord } from '../types/lead';
+import { estimateBoenheter, formatBoenheterChip } from '../utils/boenheter';
 import {
   FOLLOW_UP_META,
   FOLLOW_UP_OPTIONS,
@@ -139,6 +141,8 @@ export function LeadDrawer({
     typeof lead.antall_enheter === 'number' && lead.antall_enheter > 1
       ? lead.antall_enheter
       : null;
+  const boenheterEst = estimateBoenheter(lead);
+  const boenheterChip = formatBoenheterChip(boenheterEst);
   const subUnits = Array.isArray(lead.under_enheter) ? lead.under_enheter : [];
 
   function copySummary() {
@@ -278,6 +282,21 @@ export function LeadDrawer({
               >
                 {segmentStyle.label}
               </span>
+              {boenheterChip && (
+                <span
+                  title={`${boenheterEst.forklaring} (${
+                    boenheterEst.sikkerhet === 'eksakt' ? 'eksakt' : 'estimat'
+                  })`}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium tabular-nums ${
+                    boenheterEst.antall !== null && boenheterEst.antall >= 2
+                      ? 'border-emerald-200 bg-emerald-50/75 text-emerald-800'
+                      : 'border-slate-200 bg-slate-50 text-slate-700'
+                  }`}
+                >
+                  <Home className="h-3 w-3 shrink-0 opacity-75" />
+                  {boenheterChip}
+                </span>
+              )}
               {unitCount && (
                 <span className="inline-flex items-center gap-1 rounded-md border border-brand-200 bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800">
                   <Layers className="h-3.5 w-3.5 text-brand-700" />

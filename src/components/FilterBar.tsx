@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpDown,
   ChevronDown,
+  Home,
   LayoutGrid,
   Phone,
   RotateCcw,
   Sparkles,
   Table2,
+  UserX,
   X,
 } from 'lucide-react';
 import type {
+  BoenheterFilter,
   CanonicalSegment,
   FilterState,
   FollowUpStatus,
@@ -271,6 +274,52 @@ export function FilterBar({
               </option>
             ))}
           </select>
+
+          {/* Boenheter-filter */}
+          <div className="relative flex items-center">
+            <Home
+              className={`pointer-events-none absolute left-2.5 h-3 w-3 ${
+                filters.boenheter !== 'all' ? 'text-brand-700' : 'text-slate-400'
+              }`}
+            />
+            <select
+              aria-label="Filtrer på antall boenheter"
+              title="Filtrer på estimert antall boenheter. Tips: kombiner «2+ boenheter» med «Skjul privatpersoner» for å fjerne private selvbyggere."
+              value={filters.boenheter}
+              onChange={(e) =>
+                onChange({ boenheter: e.target.value as BoenheterFilter })
+              }
+              className={`h-8 rounded-lg border pl-7 pr-2.5 text-xs font-medium transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/15 ${
+                filters.boenheter !== 'all'
+                  ? 'border-brand-600/40 bg-brand-50 text-brand-800'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+              }`}
+            >
+              <option value="all">Boenheter: Alle</option>
+              <option value="2plus" title="Fjerner enkeltstående 1-boligsaker">
+                2+ boenheter
+              </option>
+              <option value="3plus">3+ boenheter</option>
+              <option value="5plus">5+ boenheter</option>
+              <option value="1">Kun 1 boenhet</option>
+            </select>
+          </div>
+
+          {/* Skjul privatpersoner */}
+          <button
+            type="button"
+            onClick={() => onChange({ hidePrivate: !filters.hidePrivate })}
+            aria-pressed={filters.hidePrivate}
+            title="Skjuler rene privatperson-saker uten bedriftskontakt. Tips: kombiner med «2+ boenheter» for å fjerne private selvbyggere."
+            className={`flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-medium transition ${
+              filters.hidePrivate
+                ? 'border-brand-600/40 bg-brand-50 text-brand-800'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900'
+            }`}
+          >
+            <UserX className="h-3 w-3 shrink-0" />
+            <span>Skjul privatpersoner</span>
+          </button>
 
           {/* Kun med kontaktinfo */}
           <button

@@ -3,6 +3,7 @@ import {
   Building2,
   Copy,
   ExternalLink,
+  Home,
   Layers,
   Mail,
   MapPin,
@@ -12,6 +13,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import type { LeadCrmEntry, LeadRecord } from '../types/lead';
+import { estimateBoenheter, formatBoenheterChip } from '../utils/boenheter';
 import {
   FOLLOW_UP_META,
   buildSeeiendomUrl,
@@ -84,6 +86,8 @@ export function LeadCard({
     typeof lead.antall_enheter === 'number' && lead.antall_enheter > 1
       ? lead.antall_enheter
       : null;
+  const boenheterEst = estimateBoenheter(lead);
+  const boenheterChip = formatBoenheterChip(boenheterEst);
 
   return (
     <article
@@ -132,6 +136,22 @@ export function LeadCard({
               </span>
             )}
           </span>
+
+          {boenheterChip && (
+            <span
+              title={`${boenheterEst.forklaring} (${
+                boenheterEst.sikkerhet === 'eksakt' ? 'eksakt' : 'estimat'
+              })`}
+              className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${
+                boenheterEst.antall !== null && boenheterEst.antall >= 2
+                  ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800'
+                  : 'border-slate-200 bg-slate-50 text-slate-600'
+              }`}
+            >
+              <Home className="h-2.5 w-2.5 shrink-0 opacity-75" />
+              {boenheterChip}
+            </span>
+          )}
 
           {unitCount && (
             <span

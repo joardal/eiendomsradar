@@ -57,6 +57,7 @@ export interface LeadRecord {
   ny_superlead?: boolean;
   daglig_leder?: string | null;
   daglig_leder_rolle?: 'DAGL' | 'LEDE' | null;
+  personvern_flagg?: string | null;
   ai_tolket: boolean;
 }
 
@@ -105,6 +106,8 @@ export type SortOption =
 
 export type PeriodOption = 'all' | '7' | '14' | '30' | '90' | '180';
 
+export type BoenheterFilter = 'all' | '2plus' | '3plus' | '5plus' | '1';
+
 export type ViewMode = 'cards' | 'table';
 
 export type MobilePane = 'list' | 'map';
@@ -112,6 +115,8 @@ export type MobilePane = 'list' | 'map';
 export interface FilterState {
   search: string;
   onlySmallHouse: boolean;
+  hidePrivate: boolean;
+  boenheter: BoenheterFilter;
   onlySaved: boolean;
   onlyWithContact: boolean;
   onlyAiParsed: boolean;
