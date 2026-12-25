@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+public/data/leads_master.prev.json
+*.log
+.DS_Store
+Thumbs.db
