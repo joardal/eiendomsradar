@@ -53,6 +53,10 @@ export interface LeadRecord {
   tomteareal_teig_m2?: number | null;
   antall_enheter?: number | null;
   under_enheter?: LeadRecord[] | null;
+  matrikkel_treff?: boolean;
+  ny_superlead?: boolean;
+  daglig_leder?: string | null;
+  daglig_leder_rolle?: 'DAGL' | 'LEDE' | null;
   ai_tolket: boolean;
 }
 

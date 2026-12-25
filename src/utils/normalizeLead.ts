@@ -177,7 +177,13 @@ function defaultStatusLabel(status: string): string {
   if (u === 'SOKNAD' || u === 'SOEKNAD' || u.includes('SØKNAD') || u.includes('SOKNAD')) {
     return 'Søknad mottatt';
   }
-  if (u === 'ETT_TRINN' || u.includes('ETT-TRINN') || u.includes('ETT_TRINN')) {
+  if (
+    u === 'ETT_TRINN' ||
+    u === 'ETTRINNS' ||
+    u.includes('ETT-TRINN') ||
+    u.includes('ETT_TRINN') ||
+    u.includes('ETTRINN')
+  ) {
     return 'Ett-trinns tillatelse';
   }
   if (u === 'IG' || u.includes('IGANG')) return 'Igangsettingstillatelse';
@@ -288,6 +294,10 @@ export function normalizeLead(
       tomtearealTeigM2 !== null && tomtearealTeigM2 > 0 ? tomtearealTeigM2 : null,
     antall_enheter: antallEnheter !== null && antallEnheter > 0 ? Math.round(antallEnheter) : null,
     under_enheter: underEnheter && underEnheter.length > 0 ? underEnheter : null,
+    matrikkel_treff: typeof r.matrikkel_treff === 'boolean' ? r.matrikkel_treff : undefined,
+    ny_superlead: typeof r.ny_superlead === 'boolean' ? r.ny_superlead : undefined,
+    daglig_leder: asNullableString(r.daglig_leder),
+    daglig_leder_rolle: normalizeLeaderRole(r.daglig_leder_rolle),
     ai_tolket: Boolean(r.ai_tolket),
   };
 }
@@ -338,6 +348,10 @@ function mergeTwoLeads(existing: LeadRecord, incoming: LeadRecord): LeadRecord {
     tomteareal_teig_m2: existing.tomteareal_teig_m2 ?? incoming.tomteareal_teig_m2,
     antall_enheter: existing.antall_enheter ?? incoming.antall_enheter,
     under_enheter: existing.under_enheter ?? incoming.under_enheter,
+    matrikkel_treff: existing.matrikkel_treff || incoming.matrikkel_treff || undefined,
+    ny_superlead: existing.ny_superlead || incoming.ny_superlead || undefined,
+    daglig_leder: existing.daglig_leder ?? incoming.daglig_leder,
+    daglig_leder_rolle: existing.daglig_leder_rolle ?? incoming.daglig_leder_rolle,
     ansvarlig_soker: mergedSoker,
     dato: existing.dato >= incoming.dato ? existing.dato : incoming.dato,
     ai_tolket: existing.ai_tolket || incoming.ai_tolket,

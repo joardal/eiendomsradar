@@ -20,6 +20,8 @@ import {
   formatMatrikkel,
   formatNorwegianDate,
   formatRelativeDate,
+  formatSourceBadge,
+  formatSourceLabel,
   normalizeTelHref,
 } from '../utils/format';
 import {
@@ -164,6 +166,19 @@ export function LeadCard({
             >
               <Sparkles className="h-2.5 w-2.5" />
               KI
+            </span>
+          )}
+
+          {lead.source && (
+            <span
+              title={`Datakilde: ${formatSourceLabel(lead.source)}`}
+              className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-medium ${
+                lead.source.toLowerCase().includes('acos')
+                  ? 'border-sky-200/80 bg-sky-50/80 text-sky-800'
+                  : 'border-slate-200/80 bg-slate-50 text-slate-600'
+              }`}
+            >
+              {formatSourceBadge(lead.source)}
             </span>
           )}
 

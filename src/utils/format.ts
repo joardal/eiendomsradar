@@ -179,12 +179,29 @@ export function normalizeTelHref(phone?: string): string {
 }
 
 export function formatSourceLabel(source: string): string {
-  const key = source.toLowerCase();
+  const key = (source || '').toLowerCase();
+  if (key.includes('acos')) return 'Postliste (ACOS)';
+  if (key.includes('kombinert') || (key.includes('matrikkel') && key.includes('einnsyn'))) {
+    return 'Matrikkel + eInnsyn';
+  }
   if (key.includes('einnsyn')) return 'eInnsyn API';
   if (key.includes('matrikkel')) return 'Matrikkel';
   if (key.includes('dibk')) return 'DiBK';
   if (key.includes('kommunal')) return 'Kommunal postliste';
-  return source;
+  return source || 'Ukjent kilde';
+}
+
+export function formatSourceBadge(source: string): string {
+  const key = (source || '').toLowerCase();
+  if (key.includes('acos')) return 'ACOS';
+  if (key.includes('kombinert') || (key.includes('matrikkel') && key.includes('einnsyn'))) {
+    return 'Matrikkel + eInnsyn';
+  }
+  if (key.includes('einnsyn')) return 'eInnsyn';
+  if (key.includes('matrikkel')) return 'Matrikkel';
+  if (key.includes('dibk')) return 'DiBK';
+  if (key.includes('kommunal')) return 'Postliste';
+  return 'Kilde';
 }
 
 export function safeExternalUrl(url?: string | null): string | null {
@@ -220,7 +237,11 @@ export function buildCallScript(lead: LeadRecord): string {
         rawStatus.includes('SØKNAD') ||
         rawStatus.includes('SOKNAD')
       ? `vi så at det nylig ble sendt inn søknad for «${lead.tittel}» i ${plass}${sak}.`
-      : rawStatus === 'ETT_TRINN' || rawStatus.includes('ETT-TRINN') || rawStatus.includes('ETT_TRINN')
+      : rawStatus === 'ETT_TRINN' ||
+        rawStatus === 'ETTRINNS' ||
+        rawStatus.includes('ETT-TRINN') ||
+        rawStatus.includes('ETT_TRINN') ||
+        rawStatus.includes('ETTRINN')
       ? `vi så at det nylig ble gitt ett-trinns tillatelse for «${lead.tittel}» i ${plass}${sak}.`
       : rawStatus === 'IG' || rawStatus.includes('IGANG')
       ? `vi så at prosjektet «${lead.tittel}» i ${plass}${sak} har fått igangsettingstillatelse.`

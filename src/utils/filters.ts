@@ -152,7 +152,7 @@ export function normalizeStatus(status: string): CanonicalStatus {
   if (s === 'SOKNAD' || s === 'SOEKNAD' || s === 'RS' || s.includes('MOTTATT') || s.includes('SOKNAD')) {
     return 'SOKNAD';
   }
-  if (s === 'ETT_TRINN' || s === 'ET' || s.includes('ETT_TRINN') || s.includes('ETTTRINN')) {
+  if (s === 'ETT_TRINN' || s === 'ET' || s.includes('ETT_TRINN') || s.includes('ETTTRINN') || s.includes('ETTRINN')) {
     return 'ETT_TRINN';
   }
   if (s === 'IG' || s.includes('IGANG')) return 'IG';
