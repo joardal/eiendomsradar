@@ -14,6 +14,7 @@ import {
   applyFilters,
   computePipelineCounts,
   countActiveFilters,
+  hasContactInfo,
   isSmallHouseLead,
 } from './utils/filters';
 import { exportLeadsToCsv, formatNorwegianDate } from './utils/format';
@@ -27,6 +28,7 @@ import { LeadTable } from './components/LeadTable';
 import { LeadMap } from './components/LeadMap';
 import { LeadDrawer } from './components/LeadDrawer';
 import { DataInfoModal } from './components/DataInfoModal';
+import { LandingPage } from './components/LandingPage';
 import { Toast } from './components/Toast';
 
 const FALLBACK_LEADS = normalizeLeads(rawFallbackLeads as unknown[]);
@@ -34,6 +36,7 @@ const DEFAULT_DATA_URL = `${import.meta.env.BASE_URL}data/leads_master.json`;
 const PAGE_SIZE = 40;
 
 export function App() {
+  const [hasEntered, setHasEntered] = useState(false);
   const [defaultLeads, setDefaultLeads] = useState<LeadRecord[]>(FALLBACK_LEADS);
   const [defaultFileLabel, setDefaultFileLabel] = useState<string>('mockLeads.json');
   const [isLoadingDefault, setIsLoadingDefault] = useState<boolean>(true);
@@ -333,7 +336,30 @@ export function App() {
     showToast(`Eksporterte ${filteredLeads.length.toLocaleString('nb-NO')} saker til CSV`);
   }, [filteredLeads, crmMap, showToast]);
 
+  const landingStats = useMemo(() => {
+    const smallHouse = allLeads.filter(isSmallHouseLead);
+    const municipalities = new Set(smallHouse.map((l) => l.kommunenavn));
+    const withContact = smallHouse.filter(hasContactInfo).length;
+    return {
+      totalCount: allLeads.length,
+      smallHouseCount: smallHouse.length,
+      municipalityCount: municipalities.size,
+      withContactCount: withContact,
+      latestDateLabel,
+    };
+  }, [allLeads, latestDateLabel]);
+
   const activeFilterCount = countActiveFilters(filters);
+
+  if (!hasEntered) {
+    return (
+      <LandingPage
+        stats={landingStats}
+        isLoadingData={isLoadingDefault && !isCustomUpload}
+        onEnter={() => setHasEntered(true)}
+      />
+    );
+  }
 
   return (
     <div className="flex h-screen min-h-[600px] flex-col overflow-hidden bg-canvas">
@@ -367,6 +393,7 @@ export function App() {
         mobilePane={mobilePane}
         onMobilePaneChange={setMobilePane}
         onOpenDataInfo={() => setDataInfoOpen(true)}
+        onShowIntro={() => setHasEntered(false)}
         latestDateLabel={latestDateLabel}
         totalLeadsCount={allLeads.length}
       />

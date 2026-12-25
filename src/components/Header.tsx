@@ -25,6 +25,7 @@ interface HeaderProps {
   mobilePane: MobilePane;
   onMobilePaneChange: (pane: MobilePane) => void;
   onOpenDataInfo: () => void;
+  onShowIntro: () => void;
   latestDateLabel: string;
   totalLeadsCount: number;
 }
@@ -43,6 +44,7 @@ export function Header({
   mobilePane,
   onMobilePaneChange,
   onOpenDataInfo,
+  onShowIntro,
   latestDateLabel,
   totalLeadsCount,
 }: HeaderProps) {
@@ -76,7 +78,13 @@ export function Header({
       <div className="flex h-14 items-center justify-between gap-3 px-3 sm:h-[60px] sm:px-5">
         {/* Venstre: Merkevare */}
         <div className="flex shrink-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 shadow-sm ring-1 ring-inset ring-brand-800/30">
+          <button
+            type="button"
+            onClick={onShowIntro}
+            title="Tilbake til åpningssiden"
+            aria-label="Tilbake til åpningssiden"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-700 shadow-sm ring-1 ring-inset ring-brand-800/30 transition hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-600/40"
+          >
             <svg
               viewBox="0 0 36 36"
               fill="none"
@@ -112,16 +120,21 @@ export function Header({
                 strokeWidth="1.3"
               />
             </svg>
-          </div>
+          </button>
           <div className="leading-tight">
-            <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onShowIntro}
+              title="Tilbake til åpningssiden"
+              className="flex items-center gap-1.5 text-left transition hover:opacity-80"
+            >
               <span className="text-[15px] font-bold tracking-tight text-slate-900">
                 TomteRadar
               </span>
               <span className="hidden rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-700 ring-1 ring-inset ring-brand-200/80 sm:inline-block">
                 Østlandet
               </span>
-            </div>
+            </button>
             <button
               type="button"
               onClick={onOpenDataInfo}
